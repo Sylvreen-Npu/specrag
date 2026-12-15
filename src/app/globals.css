@@ -5,24 +5,39 @@
 @layer base {
   html {
     color-scheme: dark;
+    background-color: #000000;
+  }
+
+  body {
+    background-color: #000000;
   }
 }
 
-/* Subtle engineering workstation scrollbar */
+/* Razor-thin ash scrollbars for AMOLED surfaces */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.5);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(71, 85, 105, 0.7);
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.9);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Subtle architectural dot grid for AMOLED canvas depth */
+.bg-amoled-grid {
+  background-color: #000000;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.055) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
 }

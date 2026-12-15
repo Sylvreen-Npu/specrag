@@ -21,8 +21,8 @@ export function CitationText({ text, onCitationClick }: CitationTextProps) {
             key={`${lineIdx}-${idx}`}
             type="button"
             onClick={() => onCitationClick(citId)}
-            className="mx-0.5 inline-flex items-center rounded bg-cyan-500/15 px-1.5 py-0.5 font-mono text-xs font-semibold text-cyan-300 ring-1 ring-cyan-500/40 transition hover:bg-cyan-500/30 hover:text-cyan-100"
-            title={`Jump to source ${citId}`}
+            className="mx-1 inline-flex items-center rounded border border-white/20 bg-white/[0.08] px-1.5 py-0.5 font-mono text-[11px] font-medium text-white transition hover:border-white hover:bg-white hover:text-black"
+            title={`Inspect source ${citId}`}
           >
             {citId}
           </button>
@@ -31,7 +31,7 @@ export function CitationText({ text, onCitationClick }: CitationTextProps) {
 
       if (part.startsWith("**") && part.endsWith("**")) {
         return (
-          <strong key={`${lineIdx}-${idx}`} className="font-semibold text-slate-100">
+          <strong key={`${lineIdx}-${idx}`} className="font-semibold text-white">
             {part.slice(2, -2)}
           </strong>
         );
@@ -42,14 +42,14 @@ export function CitationText({ text, onCitationClick }: CitationTextProps) {
   };
 
   return (
-    <div className="space-y-2 text-sm leading-relaxed text-slate-200">
+    <div className="space-y-3 text-[14px] leading-7 text-zinc-300">
       {lines.map((line, i) => {
         const trimmed = line.trim();
         if (!trimmed) return <div key={i} className="h-1" />;
         if (trimmed.startsWith("- ")) {
           return (
-            <div key={i} className="flex gap-2 pl-1">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+            <div key={i} className="flex gap-3 pl-1">
+              <span className="mt-3 h-1 w-1 shrink-0 rounded-full bg-zinc-400" />
               <p className="flex-1">{renderInline(trimmed.slice(2), i)}</p>
             </div>
           );
